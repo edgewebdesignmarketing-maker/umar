@@ -22,6 +22,7 @@
   --color-on-dark-2: #D6DEEC;
   --color-rule-dark: #6E80A8;
   --color-focus: #0D2458;
+  --color-sun: #F0A51A; --color-coral: #E84334; /* from the supplied icons: star and hero dots only */
   --color-gum: #E6ECF5; --color-dentin: #EEF3F9; --color-pulp: #9FB0CF;
 
   --font-display: "Lora", Georgia, serif;

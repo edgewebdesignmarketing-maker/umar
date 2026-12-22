@@ -19,12 +19,29 @@
   const besidePhoto = matchMedia('(min-width: 40.01rem)');
   const services = $$('.svc'), photos = $$('.svcs__photo img');
   photos.forEach((p) => { p.loading = 'eager'; });
+  const show = (name) => {
+    const old = photos.find((p) => p.classList.contains('is-on')), next = photos.find((p) => p.dataset.photo === name);
+    if (old === next) return;
+    photos.forEach((p) => p.classList.remove('was-on', 'is-on', 'wipe'));
+    old.classList.add('was-on');
+    next.classList.add('is-on', 'wipe');
+  };
   services.forEach((s) => {
-    s.addEventListener('toggle', () => { if (s.open) photos.forEach((p) => p.classList.toggle('is-on', p.dataset.photo === s.dataset.photo)); });
+    s.addEventListener('toggle', () => { if (s.open) show(s.dataset.photo); });
     $('summary', s).addEventListener('click', (e) => { if (s.open && besidePhoto.matches) e.preventDefault(); });
   });
   if (!besidePhoto.matches) services[0].open = false;
   besidePhoto.addEventListener('change', () => { if (besidePhoto.matches && !services.some((s) => s.open)) services[0].open = true; });
+
+  // sections play their entrance once
+  document.documentElement.classList.add('anim');
+  const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
+  $$('.sec').forEach((s) => seen.observe(s));
+
+  // moving band: button, and asleep while off screen
+  const band = $('.band'), stop = $('.band__stop');
+  stop.addEventListener('click', () => { const off = band.classList.toggle('is-stopped'); stop.setAttribute('aria-pressed', off); });
+  new IntersectionObserver(([e]) => band.classList.toggle('is-away', !e.isIntersecting)).observe(band);
 
   // form: checks itself, sends only when data-endpoint is set
   const form = $('#termin'), state = $('.form__state', form);

@@ -5,6 +5,8 @@
 /* Hallmark · waive 7b · surface: absolute, #FFFFFF is the background the client fixed · the brand colours are final and white paper is one of them */
 /* Hallmark · waive 42 · nav: logo left, links, phone and action right · the client's brief sets this exact header and patients look for the phone there */
 /* Hallmark · waive 1 · body face on h3 only, h2 stays Lora · the brief keeps Lora for h1 and h2 and sets every smaller title in Inter */
+/* Note: copy runs past the word budget because the client asked for fuller descriptions; every added line comes from the practice's own site */
+/* Client wishes that override the first brief: moving band of services, section entrances, coloured icons, star and hero dots. All stop under prefers-reduced-motion. */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./signature-part.css");
@@ -74,23 +76,26 @@ html { scroll-padding-top: var(--header-solid); }
 .svcs h2 { grid-column: 1 / 7; max-width: 20ch; }
 .svcs__list { grid-column: 1 / 7; margin-top: var(--space-xl); align-self: end; }
 .svcs__photo { grid-column: 7 / -1; grid-row: 1 / 3; position: relative; aspect-ratio: 1; align-self: end; margin-left: var(--space-2xl); border-radius: var(--radius-photo); overflow: hidden; background: var(--color-paper-2); }
-.svcs__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 250ms var(--ease-out); }
-.svcs__photo img.is-on { opacity: 1; }
+.svcs__photo img { z-index: 0; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.svcs__photo img.was-on { opacity: 1; }
+.svcs__photo img.is-on { opacity: 1; z-index: 1; }
 .svc { border-top: 1px solid var(--color-rule); }
 .svc:last-child { border-bottom: 1px solid var(--color-rule); }
-.svc summary { display: flex; align-items: center; min-height: 64px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.2; font-weight: 500; color: var(--color-muted); cursor: pointer; list-style: none; transition: color var(--dur-hover) var(--ease-out); }
+.svc summary { display: flex; align-items: center; gap: var(--space-md); min-height: 72px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.2; font-weight: 500; color: var(--color-muted); cursor: pointer; list-style: none; transition: color var(--dur-hover) var(--ease-out); }
 .svc summary::-webkit-details-marker { display: none; }
 .svc summary:hover, .svc[open] summary { color: var(--color-ink); }
 .svc summary:active { color: var(--color-link); }
-.svc__body { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
+.svc__ico { flex: none; width: 48px; height: 48px; }
+.svc__body { padding: 0 0 var(--space-lg) var(--space-3xl); max-width: 60ch; color: var(--color-ink-2); }
 .svc__body img { display: none; }
 
 /* same dentist, Google rating */
 .trust__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
 .trust__say { grid-column: 1 / 7; }
 .trust__say p { margin-top: var(--space-lg); max-width: 48ch; font-size: var(--text-lead); color: var(--color-ink-2); }
-.trust__rate { grid-column: 8 / -1; padding-left: var(--space-3xl); border-left: 1px solid var(--color-rule); }
-.trust__num { font-size: clamp(6rem, 13vw, 12rem); line-height: 1; font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trust__rate { grid-column: 7 / -1; padding-left: var(--space-3xl); border-left: 1px solid var(--color-rule); }
+.star { flex: none; width: 1em; height: 1em; fill: var(--color-sun); }
+.trust__num { display: flex; align-items: center; gap: var(--space-lg); font-size: clamp(5rem, 11vw, 10rem); line-height: 1; font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .trust__rate p:not(.trust__num) { margin-block: var(--space-xs) var(--space-md); max-width: 30ch; color: var(--color-ink-2); }
 
 /* first visit: one line, four stops */
@@ -103,7 +108,8 @@ html { scroll-padding-top: var(--header-solid); }
 
 /* questions */
 .faq__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
-.faq h2 { grid-column: 1 / 6; padding-right: var(--space-2xl); }
+.faq__head { grid-column: 1 / 6; padding-right: var(--space-2xl); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--space-xl); }
+.faq__ico { width: 240px; height: 240px; }
 .faq__list { grid-column: 6 / -1; }
 .qa { border-top: 1px solid var(--color-rule); }
 .qa:last-child { border-bottom: 1px solid var(--color-rule); }
@@ -147,6 +153,24 @@ address p + p { margin-top: var(--space-md); }
 [aria-invalid="true"] { border-color: var(--color-ink) !important; box-shadow: inset 0 0 0 1px var(--color-ink); }
 .form__state { font-size: var(--text-sm); font-weight: 500; }
 
+/* all services, moving left; stops on hover, on focus and by button */
+.only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.band { position: relative; padding-block: var(--space-4xl); overflow: clip; }
+.band ul { display: flex; align-items: center; flex: none; gap: var(--space-3xl); margin: 0; padding: 0 var(--space-3xl) 0 0; list-style: none; }
+.band__move { display: flex; width: max-content; }
+.band li { display: flex; align-items: center; gap: var(--space-lg); font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+.band li.soft { color: var(--color-muted); }
+.band__ico { width: clamp(64px, 6.6vw, 96px); height: auto; }
+.band__ctrl { display: flex; justify-content: flex-end; margin-top: var(--space-lg); }
+.band__stop { min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color var(--dur-hover) var(--ease-out); }
+.band__stop:hover { color: var(--color-ink); }
+.band__stop:active { color: var(--color-ink-2); }
+
+/* hero dots: the tooth from the logo, whose dots become the headline */
+.dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dig { display: inline-block; overflow: clip; overflow-clip-margin: 0; vertical-align: top; }
+.dig > span { display: inline-block; }
+
 .foot { padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
 .foot__row { display: flex; align-items: center; gap: var(--space-3xl); }
 .foot img { width: 224px; height: auto; }
@@ -164,6 +188,40 @@ address p + p { margin-top: var(--space-md); }
   .rise-3 { animation-delay: 160ms; }
   .qa[open] .qa__a, .svc[open] .svc__body { animation: appear 180ms var(--ease-out); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* headline waits for its dots; the delay is the safety net if the script never runs */
+  .js .draw { opacity: 0; animation: appear 1ms 3s forwards; }
+  .js .draw.is-drawing { opacity: 1; animation: none; -webkit-mask-image: linear-gradient(95deg, var(--color-ink) calc(var(--p, 0%) - 14%), transparent var(--p, 0%)); mask-image: linear-gradient(95deg, var(--color-ink) calc(var(--p, 0%) - 14%), transparent var(--p, 0%)); }
+  .js .draw.is-done { opacity: 1; animation: none; }
+
+  .band__move { animation: left 60s linear infinite; }
+  .band__view:hover .band__move, .band.is-stopped .band__move, .band.is-away .band__move { animation-play-state: paused; }
+  .svcs__photo img.is-on.wipe { animation: open 600ms var(--ease-out); }
+
+  /* once, when a section comes into view (.anim is set by script, .in by the observer) */
+  .js.anim .sec h2 { clip-path: inset(0 0 100% 0); transform: translateY(32px); }
+  .js.anim .sec.in h2 { clip-path: inset(-10% -5% -20% 0); transform: none; transition: transform 700ms var(--ease-out), clip-path 700ms var(--ease-out); }
+  .js.anim .svc summary { opacity: 0; transform: translateX(-32px); }
+  .js.anim .svcs.in .svc summary { opacity: 1; transform: none; transition: color var(--dur-hover) var(--ease-out), opacity 500ms var(--ease-out) calc(var(--i) * 80ms), transform 500ms var(--ease-out) calc(var(--i) * 80ms); }
+  .js.anim .svc__ico { opacity: 0; transform: rotate(-120deg) scale(0.3); }
+  .js.anim .svcs.in .svc__ico { opacity: 1; transform: none; transition: opacity 300ms var(--ease-out) calc(200ms + var(--i) * 80ms), transform 700ms var(--ease-out) calc(200ms + var(--i) * 80ms); }
+  .js.anim .svcs.in .svc[open] .svc__ico { animation: tilt 600ms var(--ease-out); }
+  .js.anim .dig > span { transform: translateY(105%); }
+  .js.anim .in .dig > span { transform: none; transition: transform 700ms var(--ease-out) calc(120ms + var(--i) * 45ms); }
+  .js.anim .star { opacity: 0; transform: rotate(-216deg) scale(0); }
+  .js.anim .in .star { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out) 450ms, transform 1100ms var(--ease-out) 450ms; }
+  .js.anim .steps__row::before { transform: scale(0); transform-origin: left top; }
+  .js.anim .steps.in .steps__row::before { transform: none; transition: transform 1400ms var(--ease-out) 200ms; }
+  .js.anim .steps__row li::before { transform: scale(0); }
+  .js.anim .steps.in .steps__row li::before { transform: none; transition: transform 500ms var(--ease-out) calc(200ms + var(--i) * 180ms); }
+  .js.anim .steps__row li > * { opacity: 0; transform: translateY(16px); }
+  .js.anim .steps.in .steps__row li > * { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out) calc(300ms + var(--i) * 180ms), transform 500ms var(--ease-out) calc(300ms + var(--i) * 180ms); }
+  .js.anim .faq__ico { opacity: 0; transform: translateY(48px) rotate(-12deg) scale(0.8); }
+  .js.anim .faq.in .faq__ico { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out) 250ms, transform 900ms var(--ease-out) 250ms; }
+}
+@keyframes left { to { transform: translateX(-50%); } }
+@keyframes open { from { clip-path: circle(0% at 0% 70%); } to { clip-path: circle(140% at 0% 70%); } }
+@keyframes tilt { 0% { transform: rotate(-24deg) scale(0.8); } 100% { transform: none; } }
 @keyframes settle { from { transform: scale(1.04); } to { transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
@@ -180,11 +238,13 @@ address p + p { margin-top: var(--space-md); }
   .trust__say, .trust__rate { grid-column: 1 / -1; }
   .trust__rate { margin-top: var(--space-2xl); padding: var(--space-xl) 0 0; border-left: 0; border-top: 1px solid var(--color-rule); }
   .steps__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
-  .steps__row::before { top: 24px; bottom: 48px; left: 24px; right: auto; border-top: 0; border-left: 1px solid var(--color-rule-dark); }
+    .steps__row::before { top: 24px; bottom: 48px; left: 24px; right: auto; border-top: 0; border-left: 1px solid var(--color-rule-dark); }
   .steps__row li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--space-lg); padding-right: 0; }
   .steps__row li::before { grid-row: 1 / 3; margin: 0; }
   .steps__row p { max-width: 44ch; }
-  .faq h2, .faq__list { grid-column: 1 / -1; max-width: none; }
+  .faq__head, .faq__list { grid-column: 1 / -1; }
+  .faq__head { flex-direction: row; align-items: center; padding: 0; }
+  .faq__ico { width: 96px; height: 96px; }
   .faq__list { margin-top: var(--space-xl); }
   .contact__info, .form { grid-column: 1 / -1; }
   .form { margin: var(--space-2xl) 0 0; }
@@ -213,7 +273,9 @@ address p + p { margin-top: var(--space-md); }
   .hero__in { align-self: end; padding-top: 320px; padding-bottom: calc(var(--bar) + var(--space-lg)); }
   .svcs__photo { display: none; }
   .svcs__list { grid-column: 1 / -1; }
-  .svc summary { position: relative; color: var(--color-ink); }
+  .svc__body { padding-left: 0; }
+  .faq__ico { width: 80px; height: 80px; }
+  .svc summary { position: relative; padding-right: var(--space-2xl); color: var(--color-ink); }
   .svc summary::before, .svc summary::after { content: ""; position: absolute; right: var(--space-xs); top: 50%; width: 16px; border-top: 2px solid currentColor; }
   .svc summary::after { transform: rotate(90deg); }
   .svc[open] summary::after { opacity: 0; }

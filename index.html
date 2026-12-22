@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" href="photos/favicon.png">
 <link rel="preload" href="fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Dr. Umar Alhujazy, Zahnarzt", "url": "https://www.zahnarzt-1030.at/", "telephone": "+43 1 7984582", "email": "ordination@zahnarzt-1030.at", "address": {"@type": "PostalAddress", "streetAddress": "Fasangasse 7/22", "postalCode": "1030", "addressLocality": "Wien", "addressCountry": "AT"}, "areaServed": "1030 Wien"}</script>
 </head>
 <body>
@@ -24,9 +25,10 @@
 <main id="inhalt">
 <section class="hero">
   <figure class="shot"><img src="photos/hero.webp" width="864" height="1152" alt="Lächelnde Patientin im Behandlungsstuhl, neben ihr ein Zahnarzt mit Mundspiegel" fetchpriority="high"></figure>
+  <canvas class="dots" aria-hidden="true"></canvas>
   <div class="container hero__in">
-    <h1 class="rise">Ihr Zahnarzt in der Fasangasse, 1030&nbsp;Wien</h1>
-    <p class="lead rise rise-2">Dr. Umar Alhujazy nimmt sich Zeit und erklärt jeden Schritt vorher.</p>
+    <h1 class="draw">Ihr Zahnarzt in der Fasangasse, 1030&nbsp;Wien</h1>
+    <p class="lead rise rise-2">Dr. Umar Alhujazy nimmt sich Zeit und erklärt jeden Schritt vorher. Auf alle Kassen und privat, auch für neue Patienten.</p>
     <div class="acts rise rise-3"><a class="btn btn--main" href="#termin">Termin anfragen</a><a class="btn btn--second" href="tel:+4317984582">01 798 45 82</a></div>
   </div>
 </section>
@@ -36,24 +38,28 @@
     <h2>Was wir in der Fasangasse behandeln</h2>
     <div class="svcs__list">
         <details class="svc" name="leistung" data-photo="kontrolle" open>
-          <summary>Kontrolle</summary>
-          <div class="svc__body"><p>Regelmäßig nachsehen, damit kleine Stellen klein bleiben.</p><img src="photos/kontrolle.webp" width="960" height="960" alt="Patientin betrachtet ihr Lächeln in einem Handspiegel" loading="lazy" decoding="async"></div>
+          <summary style="--i:0"><img class="svc__ico" src="photos/icons/kontrolle.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Kontrolle</summary>
+          <div class="svc__body"><p>Regelmäßig nachsehen, damit kleine Stellen klein bleiben. Wir erkennen Probleme früh und behandeln sie, bevor sie größer werden. Die Kontrolle ist eine Kassenleistung.</p><img src="photos/kontrolle.webp" width="960" height="960" alt="Patientin betrachtet ihr Lächeln in einem Handspiegel" loading="lazy" decoding="async"></div>
         </details>
         <details class="svc" name="leistung" data-photo="fuellung">
-          <summary>Füllungen</summary>
-          <div class="svc__body"><p>Zahnfarbene Füllungen, die man beim Lachen nicht sieht.</p><img src="photos/fuellung.webp" width="800" height="800" alt="Patientin während einer Zahnfüllung" loading="lazy" decoding="async"></div>
+          <summary style="--i:1"><img class="svc__ico" src="photos/icons/fuellung.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Füllungen</summary>
+          <div class="svc__body"><p>Ein Loch füllen wir meist mit Komposit. Das ist zahnfarben, haftet gut am Zahn und hält Bakterien fern. Auf Wunsch gibt es auch Inlays aus Keramik.</p><img src="photos/fuellung.webp" width="800" height="800" alt="Patientin während einer Zahnfüllung" loading="lazy" decoding="async"></div>
         </details>
         <details class="svc" name="leistung" data-photo="mundhygiene">
-          <summary>Mundhygiene</summary>
-          <div class="svc__body"><p>Unsere Assistentinnen entfernen Zahnstein und Beläge.</p><img src="photos/mundhygiene.webp" width="800" height="800" alt="Mundhygiene mit Spiegel und feinem Instrument" loading="lazy" decoding="async"></div>
+          <summary style="--i:2"><img class="svc__ico" src="photos/icons/mundhygiene.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Mundhygiene</summary>
+          <div class="svc__body"><p>Unsere Prophylaxeassistentinnen entfernen Zahnstein und Beläge. Danach zeigen sie Ihnen, wie Sie zu Hause richtig putzen und Zahnseide verwenden.</p><img src="photos/mundhygiene.webp" width="800" height="800" alt="Mundhygiene mit Spiegel und feinem Instrument" loading="lazy" decoding="async"></div>
         </details>
         <details class="svc" name="leistung" data-photo="aligner">
-          <summary>Zahnspange und Aligner</summary>
-          <div class="svc__body"><p>Eine durchsichtige, herausnehmbare Schiene richtet schiefe Zähne.</p><img src="photos/aligner.webp" width="533" height="533" alt="Durchsichtige Schiene wird auf die Zähne gesetzt" loading="lazy" decoding="async"></div>
+          <summary style="--i:3"><img class="svc__ico" src="photos/icons/zahn.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Zahnspange und Aligner</summary>
+          <div class="svc__body"><p>Eine Reihe durchsichtiger Schienen bringt schiefe Zähne Schritt für Schritt in Form. Sie werden für Ihre Zähne angefertigt, lassen sich herausnehmen und fallen kaum auf.</p><img src="photos/aligner.webp" width="533" height="533" alt="Durchsichtige Schiene wird auf die Zähne gesetzt" loading="lazy" decoding="async"></div>
         </details>
         <details class="svc" name="leistung" data-photo="implantat">
-          <summary>Implantate</summary>
-          <div class="svc__body"><p>Eine Schraube im Kiefer trägt den neuen Zahn.</p><img src="photos/implantat.webp" width="800" height="800" alt="Modell eines Implantats zwischen zwei Zähnen" loading="lazy" decoding="async"></div>
+          <summary style="--i:4"><img class="svc__ico" src="photos/icons/implantat.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Implantate</summary>
+          <div class="svc__body"><p>Eine Schraube aus Titan oder Keramik ersetzt die Wurzel des fehlenden Zahns. Darauf kommt ein neuer Zahn, in Form und Farbe passend zu Ihren eigenen. Dafür können mehrere Termine nötig sein.</p><img src="photos/implantat.webp" width="800" height="800" alt="Modell eines Implantats zwischen zwei Zähnen" loading="lazy" decoding="async"></div>
+        </details>
+        <details class="svc" name="leistung" data-photo="extraktion">
+          <summary style="--i:5"><img class="svc__ico" src="photos/icons/extraktion.webp" width="64" height="64" alt="" loading="lazy" decoding="async">Zahnextraktion</summary>
+          <div class="svc__body"><p>Wir versuchen immer, den Zahn zu retten. Geht das mit Füllung oder Wurzelbehandlung nicht mehr, nehmen wir ihn heraus. Das gilt auch für Weisheitszähne, die keinen Platz haben.</p><img src="photos/extraktion.webp" width="800" height="800" alt="Gezogener Zahn in einer Zange, daneben ein Mundspiegel" loading="lazy" decoding="async"></div>
         </details>
     </div>
     <div class="svcs__photo">
@@ -62,6 +68,7 @@
           <img src="photos/mundhygiene.webp" width="800" height="800" alt="Mundhygiene mit Spiegel und feinem Instrument" loading="lazy" decoding="async" data-photo="mundhygiene">
           <img src="photos/aligner.webp" width="533" height="533" alt="Durchsichtige Schiene wird auf die Zähne gesetzt" loading="lazy" decoding="async" data-photo="aligner">
           <img src="photos/implantat.webp" width="800" height="800" alt="Modell eines Implantats zwischen zwei Zähnen" loading="lazy" decoding="async" data-photo="implantat">
+          <img src="photos/extraktion.webp" width="800" height="800" alt="Gezogener Zahn in einer Zange, daneben ein Mundspiegel" loading="lazy" decoding="async" data-photo="extraktion">
     </div>
   </div>
 </section>
@@ -113,7 +120,7 @@
       <p>Hier wechselt der Zahnarzt nicht von Termin zu Termin. Dr.&nbsp;Alhujazy kennt Ihre Zähne und weiß, was beim letzten Mal war.</p>
     </div>
     <div class="trust__rate">
-      <p class="trust__num">4,5</p>
+      <p class="trust__num"><span class="dig"><span style="--i:0">4,5</span></span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5L7 14.1l-5.3-5 7.2-.9z"/></svg></p>
       <p>von 5 Sternen, aus 115 Bewertungen auf Google. Stand Dezember 2026.</p>
       <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Dr.%20Umar%20Alhujazy%2C%20Fasangasse%207%2F22%2C%201030%20Wien" target="_blank" rel="noopener">Bewertungen auf Google lesen</a>
     </div>
@@ -124,17 +131,17 @@
   <div class="container">
     <h2>Ihr erster Besuch, Schritt für Schritt</h2>
     <ol class="steps__row">
-      <li><h3>Termin ausmachen</h3><p>Telefonisch oder über das Formular auf dieser Seite.</p></li>
-      <li><h3>Kurz vorher da sein</h3><p>Höchstens zehn Minuten, dann bleibt die Wartezeit kurz.</p></li>
-      <li><h3>Alles besprechen</h3><p>Dr. Alhujazy schaut nach, erklärt und beantwortet Ihre Fragen.</p></li>
-      <li><h3>Behandeln</h3><p>Das meiste geht gleich. Ein Implantat braucht mehrere Termine.</p></li>
+      <li style="--i:0"><h3>Termin ausmachen</h3><p>Telefonisch oder über das Formular auf dieser Seite.</p></li>
+      <li style="--i:1"><h3>Kurz vorher da sein</h3><p>Höchstens zehn Minuten, dann bleibt die Wartezeit kurz.</p></li>
+      <li style="--i:2"><h3>Alles besprechen</h3><p>Dr. Alhujazy schaut nach, erklärt und beantwortet Ihre Fragen.</p></li>
+      <li style="--i:3"><h3>Behandeln</h3><p>Das meiste geht gleich. Ein Implantat braucht mehrere Termine.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="sec faq" id="fragen">
   <div class="container faq__grid">
-    <h2>Fragen vor dem ersten Termin</h2>
+    <div class="faq__head"><h2>Fragen vor dem ersten Termin</h2><img class="faq__ico" src="photos/icons/zahn.webp" width="240" height="240" alt="" loading="lazy" decoding="async"></div>
     <div class="faq__list">
       <details class="qa"><summary>Nehmen Sie neue Patienten?</summary><div class="qa__a"><p>Ja. Rufen Sie an oder schicken Sie eine Anfrage über das Formular.</p></div></details>
       <details class="qa"><summary>Behandeln Sie auf Kasse?</summary><div class="qa__a"><p>Ja, auf alle Kassen und privat. Kontrolle, Wurzelbehandlung und Zahnextraktion sind Kassenleistungen. Kronen, Implantate, Veneers und Aligner zahlen Sie privat.</p></div></details>
@@ -150,7 +157,7 @@
   <div class="container contact__grid">
     <div class="contact__info">
       <h2>Rufen Sie an oder schreiben Sie</h2>
-      <a class="contact__tel" href="tel:+4317984582">01 798 45 82</a>
+      <a class="contact__tel" href="tel:+4317984582" aria-label="01 798 45 82"><span aria-hidden="true"><span class="dig"><span style="--i:0">0</span></span><span class="dig"><span style="--i:1">1</span></span><span class="gap"> </span><span class="dig"><span style="--i:3">7</span></span><span class="dig"><span style="--i:4">9</span></span><span class="dig"><span style="--i:5">8</span></span><span class="gap"> </span><span class="dig"><span style="--i:7">4</span></span><span class="dig"><span style="--i:8">5</span></span><span class="gap"> </span><span class="dig"><span style="--i:10">8</span></span><span class="dig"><span style="--i:11">2</span></span></span></a>
       <address>
         <p>Fasangasse 7/22<br>1030 Wien</p>
         <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Dr.%20Umar%20Alhujazy%2C%20Fasangasse%207%2F22%2C%201030%20Wien" target="_blank" rel="noopener">Weg auf Google Maps ansehen</a></p>
@@ -168,6 +175,12 @@
     </form>
   </div>
 </section>
+
+<section class="band" aria-labelledby="band-h">
+  <h2 class="only-read" id="band-h">Alle Leistungen</h2>
+  <div class="band__view"><div class="band__move"><ul><li><img class="band__ico" src="photos/icons/kontrolle.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Kontrolle</li><li class="soft">Zahnaufhellung</li><li><img class="band__ico" src="photos/icons/fuellung.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Füllungen</li><li class="soft">Kronen</li><li><img class="band__ico" src="photos/icons/mundhygiene.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Mundhygiene</li><li class="soft">Veneers</li><li><img class="band__ico" src="photos/icons/zahn.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Aligner</li><li class="soft">Wurzelbehandlung</li><li><img class="band__ico" src="photos/icons/implantat.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Implantate</li><li class="soft">Brücken</li><li><img class="band__ico" src="photos/icons/extraktion.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Zahnextraktion</li><li class="soft">Inlays</li></ul><ul aria-hidden="true"><li><img class="band__ico" src="photos/icons/kontrolle.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Kontrolle</li><li class="soft">Zahnaufhellung</li><li><img class="band__ico" src="photos/icons/fuellung.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Füllungen</li><li class="soft">Kronen</li><li><img class="band__ico" src="photos/icons/mundhygiene.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Mundhygiene</li><li class="soft">Veneers</li><li><img class="band__ico" src="photos/icons/zahn.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Aligner</li><li class="soft">Wurzelbehandlung</li><li><img class="band__ico" src="photos/icons/implantat.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Implantate</li><li class="soft">Brücken</li><li><img class="band__ico" src="photos/icons/extraktion.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Zahnextraktion</li><li class="soft">Inlays</li></ul></div></div>
+  <div class="container band__ctrl"><button class="band__stop" type="button" aria-pressed="false">Band anhalten</button></div>
+</section>
 </main>
 <footer class="foot"><div class="container foot__row">
   <img src="photos/logo.webp" width="720" height="142" alt="Dr. Umar Alhujazy, Zahnarzt" loading="lazy">
@@ -175,6 +188,7 @@
   <ul><li><a href="https://www.zahnarzt-1030.at/impressum">Impressum</a></li><li><a href="https://www.zahnarzt-1030.at/datenschutzerklaerung">Datenschutz</a></li></ul>
 </div></footer>
 <div class="bar"><a class="btn" href="#termin">Termin anfragen</a></div>
+<script src="js/dots.js" defer></script>
 <script src="js/signature.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>
