@@ -1,0 +1,46 @@
+@font-face { font-family: "Lora"; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Lora"; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  /* client colours */
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F4F7FA;
+  --color-ink: #0D2458;
+  --color-accent: #1CB5E0;
+  /* tints of them */
+  --color-ink-2: #3D5079;
+  --color-muted: #5B6B8F;
+  --color-rule: #D3DAE6;
+  --color-ink-deep: #0A1C46;
+  --color-accent-ink: #0D2458;
+  --color-accent-hover: #4FC7E8;
+  --color-accent-active: #85D7EF;
+  --color-link: #0F7391;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-2: #D6DEEC;
+  --color-rule-dark: #6E80A8;
+  --color-focus: #0D2458;
+
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* only 4, 8, 16, 24, 32, 48, 64, 96, 128 */
+  --space-2xs: 4px; --space-xs: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
+  --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px; --space-5xl: 128px;
+
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: 1.125rem;
+  --text-h1: clamp(2.5rem, 5.5vw, 5rem);
+  --text-h2: clamp(1.875rem, 3.5vw, 3.25rem);
+
+  --container: 1408px; /* 1280px content plus two 64px gutters */
+  --gutter: 64px; --gap-columns: 24px;
+  --radius-control: 8px; --radius-photo: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 150ms;
+  --header: 96px; --bar: 80px;
+  --z-raised: 1; --z-header: 10; --z-bar: 20;
+}
+@media (max-width: 60rem) { :root { --gutter: 32px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; --header: 72px; } }
