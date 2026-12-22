@@ -1,0 +1,35 @@
+{
+  "name": "zahnarzt-1030",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Redesign concept for the dental practice Dr. Umar Alhujazy, 1030 Wien",
+  "scripts": {
+    "dev": "vite",
+    "models": "node tools/build-teeth.mjs",
+    "theme": "astryx theme build src/theme.ts",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist/.ssr && node tools/prerender.mjs",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.33",
+    "@astryxdesign/theme-neutral": "^0.7.33",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-semi-condensed": "^5.3.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.33",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
