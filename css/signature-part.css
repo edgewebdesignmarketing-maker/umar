@@ -1,0 +1,74 @@
+/* One tooth, four steps. Without script or with reduced motion: four still drawings side by side.
+   With script (.is-live): one drawing that follows the scroll. The accent marks only what is being treated. */
+.sig { background: var(--color-paper-2); }
+.sig h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.015em; font-weight: 500; }
+.sig h3 { font-family: var(--font-body); font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
+.sig p { max-width: 36ch; }
+.defs { position: absolute; }
+
+.z-gum { fill: var(--color-gum); }
+.z-dent { fill: var(--color-dentin); }
+.z-enam { fill: var(--color-paper); }
+.z-pulp { fill: var(--color-pulp); }
+.z-caries, .z-solid { fill: var(--color-ink); }
+.z-now { fill: var(--color-accent); }
+.z-done { fill: var(--color-accent-active); }
+.z-line, .z-edge { stroke: var(--color-ink); stroke-width: 2; stroke-linejoin: round; }
+.z-line { fill: none; }
+.z-line--soft { stroke: var(--color-rule-dark); stroke-width: 1.5; }
+.z-mesh { fill: none; stroke: var(--color-ink); stroke-width: 1.25; }
+.z-lead { stroke: var(--color-ink); stroke-width: 1; }
+.tooth { overflow: visible; }
+.tooth text { font-family: var(--font-body); font-size: 15px; font-weight: 500; fill: var(--color-ink); }
+
+/* still version */
+.sig__grid { padding-block: var(--space-4xl); }
+.sig h2 { max-width: 20ch; }
+.sig__fig { display: none; margin: 0; }
+.sig__steps { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.mini { width: 100%; max-height: 360px; background: var(--color-paper); border-radius: var(--radius-photo); margin-bottom: var(--space-lg); }
+.sig__step p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+
+/* live version, wide screens: pinned for one screen of scrolling */
+.is-live .mini { display: none; }
+.is-live .sig__fig { display: block; }
+@media (min-width: 60.01rem) {
+  .sig.is-live { height: 200svh; }
+  .is-live .sig__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+  .is-live .sig__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: center; column-gap: var(--gap-columns); padding-top: var(--space-4xl); padding-bottom: var(--space-lg); }
+  .is-live .sig__fig { grid-column: 1 / 8; grid-row: 1 / 3; height: min(100svh - 144px, 704px); border-radius: var(--radius-photo); overflow: hidden; background: var(--color-paper); }
+  .is-live .tooth { width: 100%; height: 100%; }
+  .is-live h2 { grid-column: 8 / -1; align-self: end; padding-left: var(--space-xl); }
+  .is-live .sig__steps { grid-column: 8 / -1; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin: var(--space-xl) 0 0 var(--space-xl); }
+}
+/* the four steps: all readable all the time, the current one in full ink */
+.is-live .sig__step { position: relative; padding-left: var(--space-lg); }
+.is-live .sig__step::before, .is-live .sig__step::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--color-rule-dark); }
+.is-live .sig__step::after { width: 4px; background: var(--color-accent); opacity: 0; transition: opacity var(--dur-hover) var(--ease-out); }
+.is-live .sig__step h3, .is-live .sig__step p { color: var(--color-muted); transition: color var(--dur-hover) var(--ease-out); }
+.is-live .sig__step.is-now h3 { color: var(--color-ink); }
+.is-live .sig__step.is-now p { color: var(--color-ink-2); }
+.is-live .sig__step.is-now::after { opacity: 1; }
+
+/* start values, script takes over */
+.s-root, .s-rootdone, .s-core, .s-fill, .s-filldone, .s-crown, .s-l1, .s-l2, .s-l3, .s-l4 { opacity: 0; }
+
+/* phones and tablets: the drawing stays on top, the steps pass under it */
+@media (max-width: 60rem) {
+  .sig__grid { padding-block: var(--space-3xl); }
+  .sig__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
+  .is-live .sig__fig { position: sticky; top: var(--header-solid); z-index: var(--z-raised); height: 42svh; margin: var(--space-lg) calc(-1 * var(--gutter)) 0; overflow: clip; background: var(--color-paper); border-block: 1px solid var(--color-rule); }
+  .is-live .tooth { width: 100%; height: 100%; }
+  .is-live .sig__steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-xl); }
+  .is-live .sig__step { min-height: 20svh; }
+  .is-live .sig__step:last-child { min-height: 24svh; }
+}
+@media (max-width: 40rem) {
+  .sig__steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .sig__step { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-md); }
+  .is-live .sig__step { display: block; }
+  .mini { margin: 0; height: 144px; border-radius: var(--radius-control); }
+  .tooth text { font-size: 20px; }
+  .s-labfix { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .is-live .sig__step::after, .is-live .sig__step h3, .is-live .sig__step p { transition: none; } }
