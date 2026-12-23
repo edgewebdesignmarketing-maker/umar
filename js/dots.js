@@ -42,7 +42,7 @@
     const b = h1.getBoundingClientRect(); box = { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height };
     const l = hero.querySelector('.lead').getBoundingClientRect(), q = hero.querySelector('.acts').getBoundingClientRect(); lead = { x: l.left - r.left - 8, y: l.top - r.top - 4, r: l.right - r.left + 8, b: q.bottom - r.top + 4 };
     const small = W < 640;
-    tooth = small ? { x: W * 0.5, y: H * 0.68, r: W * 0.5 } : { x: box.x + Math.min(box.w, 560) * 0.52, y: H * 0.53, r: Math.min(H * 0.44, 400) };
+    tooth = small ? { x: W * 0.5, y: box.y + box.h + 40, r: W * 0.5 } : { x: box.x + Math.min(box.w, 560) * 0.52, y: H * 0.53, r: Math.min(H * 0.44, 400) };
   }
   // where the ink of the real headline is, word by word
   function ink(count) {
