@@ -7,7 +7,7 @@
 /* Hallmark · waive 1 · body face on h2 and h3 · the client asked for one very bold condensed headline and a simple font for everything else */
 /* Client wish: headline in the style of Overzero, set in the free Fira Sans Extra Condensed Black, in capitals. */
 /* Note: copy runs past the word budget because the client asked for fuller descriptions; every added line comes from the practice's own site */
-/* Client wish for the hero: the doctor himself, cut out, thin white light behind him, rooms moving left. The name is drawn from the free typeface Oooh Baby, not his real signature. */
+/* Client wish for the hero: the doctor himself, cut out, thin white light behind him, folded light and film grain in the site's blues, rooms moving left. The name is drawn from the free typeface Oooh Baby, not his real signature. */
 /* Client wishes that override the first brief: moving band of services, section entrances, coloured icons, star and hero dots. All stop under prefers-reduced-motion. */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -60,14 +60,19 @@ html { scroll-padding-top: var(--header-solid); }
 .menu ul a { width: 100%; }
 
 /* hero */
-.hero { --name-of: calc(min(100svh - var(--header) - var(--space-xs), 860px, 74vw) * 0.7); --tile: clamp(200px, 17vw, 248px); --rooms: calc(var(--tile) * 9 / 16 + var(--space-xl)); position: relative; min-height: clamp(680px, 100svh, 1000px); display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: clip; background: linear-gradient(100deg, var(--color-ink) 40%, var(--color-ink-lift)); color: var(--color-on-dark); --color-focus: var(--color-accent); }
+.hero { --name-of: calc(min(100svh - var(--header) - var(--space-xs), 860px, 74vw) * 0.7); --tile: clamp(200px, 17vw, 248px); --rooms: calc(var(--tile) * 9 / 16 + var(--space-xl)); position: relative; min-height: clamp(680px, 100svh, 1000px); display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: clip; background: var(--color-ink); color: var(--color-on-dark); --color-focus: var(--color-accent); }
 .hero h1 { max-width: 15ch; }
 .lead { max-width: 34ch; margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-on-dark-2); }
 .acts { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl); }
 .hero .btn--second { border-color: var(--color-rule-dark); color: var(--color-on-dark); }
 .hero .btn--second:hover { background: var(--color-ink-deep); border-color: var(--color-on-dark); }
 /* the doctor stands at the right, a thin white light behind him, the row of rooms in front */
-.doc, .doc__name { --doc-h: min(100% - var(--header) - var(--space-xs), 860px, 74vw); position: absolute; bottom: 0; right: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)); height: var(--doc-h); aspect-ratio: 680 / 972; }
+.doc, .doc__name, .silk__at { --doc-h: min(100% - var(--header) - var(--space-xs), 860px, 74vw); position: absolute; bottom: 0; right: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)); height: var(--doc-h); aspect-ratio: 680 / 972; }
+/* folds of light behind him, hung on his box so they frame his shoulders at every width; film grain over the whole navy */
+.silk { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.silk::after { content: ""; position: absolute; inset: 0; background: url("../photos/korn.webp") 0 0 / 192px 192px; }
+.silk__cut { position: absolute; left: -77.5%; top: -67.5%; width: 311.6%; height: 175.1%; }
+.silk__cut img { display: block; width: 100%; height: 100%; max-width: none; }
 .doc__up { position: absolute; inset: 0; }
 .doc__img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .doc__shade { position: absolute; left: -14.7%; top: -10.3%; width: 129.4%; height: 120.6%; max-width: none; }
@@ -205,6 +210,9 @@ address p + p { margin-top: var(--space-md); }
   .js .rooms ul[aria-hidden], .js .rooms__ctrl { display: flex; }
   .js .rooms__move { animation: rooms 40s linear infinite; }
   .js .rooms:hover .rooms__move, .js .hero.is-stopped .rooms__move, .js .hero.is-away .rooms__move { animation-play-state: paused; }
+  .js .silk__at { animation: appear 1600ms var(--ease-out) both; }
+  .js .silk__cut img { animation: drift 16s ease-in-out 3500ms infinite alternate both; }
+  .js .hero.is-stopped .silk__cut img, .js .hero.is-away .silk__cut img { animation-play-state: paused; }
   .doc__up { animation: stand 1300ms var(--ease-out) 150ms both; }
   .doc__shade { animation: appear 900ms var(--ease-out) 900ms both; }
   .doc__name { animation: sign 1500ms cubic-bezier(0.45, 0, 0.3, 1) 1150ms both; }
@@ -245,6 +253,7 @@ address p + p { margin-top: var(--space-md); }
   .js.anim .faq__ico { opacity: 0; transform: translateY(48px) rotate(-12deg) scale(0.8); }
   .js.anim .faq.in .faq__ico { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out) 250ms, transform 900ms var(--ease-out) 250ms; }
 }
+@keyframes drift { from { transform: scale(1.08) translate(-1.5%, 1.5%) rotate(-1.5deg); } to { transform: scale(1.08) translate(1.5%, -1.5%) rotate(1.5deg); } }
 @keyframes rooms { to { transform: translateX(-25%); } }
 @keyframes left { to { transform: translateX(-50%); } }
 @keyframes open { from { clip-path: circle(0% at 0% 70%); } to { clip-path: circle(140% at 0% 70%); } }
@@ -296,10 +305,11 @@ address p + p { margin-top: var(--space-md); }
   .lead { margin-top: var(--space-md); max-width: none; }
   .acts { margin-top: var(--space-lg); }
   .hero .btn--second, .form .btn { width: 100%; }
-  .doc, .doc__name { --doc-h: min(500px, 134vw); top: calc(var(--header) - var(--space-xs)); bottom: auto; right: calc(50% - var(--doc-h) * 0.35); }
+  .doc, .doc__name, .silk__at { --doc-h: min(500px, 134vw); top: calc(var(--header) - var(--space-xs)); bottom: auto; right: calc(50% - var(--doc-h) * 0.35); }
   .hero { --name-of: min(343px, 100vw - 2 * var(--gutter)); }
   .doc__name { top: 242px; right: var(--gutter); left: var(--gutter); margin: 0 auto; bottom: auto; width: var(--name-of); }
   .hero::after { inset: 0; height: auto; background: linear-gradient(to bottom, transparent 180px, var(--color-ink) 372px); }
+  .silk::after { background: url("../photos/korn.webp") 0 0 / 192px 192px, linear-gradient(to bottom, transparent 172px, var(--color-ink) 320px); }
   .hero__in { align-self: start; padding-top: 304px; padding-bottom: var(--space-xl); }
   .svcs__photo { display: none; }
   .svcs__list { grid-column: 1 / -1; }
