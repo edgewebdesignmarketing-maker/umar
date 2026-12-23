@@ -47,6 +47,11 @@
   const rooms = $('.rooms'), reach = () => rooms.scrollWidth > rooms.clientWidth + 1 ? rooms.setAttribute('tabindex', '0') : rooms.removeAttribute('tabindex');
   reach(); addEventListener('resize', reach);
 
+  // moving photos in the hero: button, and asleep while off screen
+  const hold = $('.rooms__stop');
+  hold.addEventListener('click', () => { const off = hero.classList.toggle('is-stopped'); hold.setAttribute('aria-pressed', off); hold.setAttribute('aria-label', off ? 'Fotos weiterlaufen lassen' : 'Fotos anhalten'); });
+  new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
+
   // form: checks itself, sends only when data-endpoint is set
   const form = $('#termin'), state = $('.form__state', form);
   const text = { 'f-name': 'Bitte tragen Sie Ihren Namen ein.', 'f-tel': 'Bitte tragen Sie eine Telefonnummer ein, zum Beispiel 0660 1234567.', 'f-ok': 'Bitte bestätigen Sie, dass wir zurückrufen dürfen.' };

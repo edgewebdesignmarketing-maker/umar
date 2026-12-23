@@ -6,7 +6,7 @@
 /* Hallmark · waive 42 · nav: logo left, links, phone and action right · the client's brief sets this exact header and patients look for the phone there */
 /* Hallmark · waive 1 · body face on h3 only, h2 stays Lora · the brief keeps Lora for h1 and h2 and sets every smaller title in Inter */
 /* Note: copy runs past the word budget because the client asked for fuller descriptions; every added line comes from the practice's own site */
-/* Client wish for the hero: the doctor himself, cut out, black shadow, his name in a script face. The name is set type, not his real signature. */
+/* Client wish for the hero: the doctor himself, cut out, thin white light behind him, rooms moving left. The name is drawn from the free typeface Oooh Baby, not his real signature. */
 /* Client wishes that override the first brief: moving band of services, section entrances, coloured icons, star and hero dots. All stop under prefers-reduced-motion. */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -59,23 +59,33 @@ html { scroll-padding-top: var(--header-solid); }
 .menu ul a { width: 100%; }
 
 /* hero */
-.hero { --rooms: calc((min(100vw, var(--container)) - 2 * var(--gutter) - 4 * var(--space-md)) / 5 * 9 / 16 + var(--space-xl)); position: relative; min-height: clamp(680px, 100svh, 1000px); display: grid; grid-template-rows: 1fr auto; overflow: clip; background: linear-gradient(100deg, var(--color-ink) 40%, var(--color-ink-lift)); color: var(--color-on-dark); --color-focus: var(--color-accent); }
+.hero { --name-of: calc(min(100svh - var(--header) - var(--space-xs), 860px, 74vw) * 0.7); --tile: clamp(200px, 17vw, 248px); --rooms: calc(var(--tile) * 9 / 16 + var(--space-xl)); position: relative; min-height: clamp(680px, 100svh, 1000px); display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: clip; background: linear-gradient(100deg, var(--color-ink) 40%, var(--color-ink-lift)); color: var(--color-on-dark); --color-focus: var(--color-accent); }
 .hero h1 { max-width: 15ch; }
 .lead { max-width: 34ch; margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-on-dark-2); }
 .acts { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl); }
 .hero .btn--second { border-color: var(--color-rule-dark); color: var(--color-on-dark); }
 .hero .btn--second:hover { background: var(--color-ink-deep); border-color: var(--color-on-dark); }
-/* the doctor stands at the right, his feet hidden by the row of rooms */
+/* the doctor stands at the right, a thin white light behind him, the row of rooms in front */
 .doc, .doc__name { --doc-h: min(100% - var(--header) - var(--space-xs), 860px, 74vw); position: absolute; bottom: 0; right: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)); height: var(--doc-h); aspect-ratio: 680 / 972; }
 .doc__up { position: absolute; inset: 0; }
 .doc__img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .doc__shade { position: absolute; left: -14.7%; top: -10.3%; width: 129.4%; height: 120.6%; max-width: none; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 52%; pointer-events: none; background: linear-gradient(to top, var(--color-ink-deep) 24%, transparent); }
-.doc__name { container-type: size; margin: 0; z-index: var(--z-raised); pointer-events: none; }
-.doc__name span { position: absolute; left: -12cqw; bottom: calc(var(--rooms) + var(--space-md)); padding: 0.1em 0.3em 0.25em; font-family: var(--font-name); font-size: 20.5cqw; line-height: 1; white-space: nowrap; }
-.rooms { position: relative; z-index: var(--z-raised); padding-bottom: var(--space-xl); }
-.rooms ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+/* his name, drawn with one even pen line; sits on him, so it keeps clear of the row */
+.doc__name { height: auto; aspect-ratio: auto; bottom: calc(var(--rooms) + var(--space-lg)); width: calc(var(--name-of) * 1.12); margin-right: calc(var(--name-of) * -0.02); overflow: visible; z-index: var(--z-raised); pointer-events: none; fill: currentColor; stroke: currentColor; stroke-width: 22; stroke-linejoin: round; }
+.rooms { position: relative; z-index: var(--z-raised); overflow-x: auto; padding-bottom: var(--space-xl); }
+.rooms__move { display: flex; width: max-content; }
+.rooms ul { display: flex; flex: none; gap: var(--space-md); margin: 0; padding: 0 var(--space-md) 0 0; list-style: none; }
+.rooms ul[aria-hidden], .rooms__ctrl { display: none; }
+.rooms li { width: var(--tile); }
 .rooms img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-control); }
+.rooms__ctrl { position: absolute; inset: auto 0 calc(var(--space-xl) + var(--space-xs)); z-index: var(--z-raised); justify-content: flex-end; pointer-events: none; }
+.rooms__stop { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--color-rule-dark); border-radius: var(--radius-round); background: var(--color-ink-deep); color: var(--color-on-dark); cursor: pointer; pointer-events: auto; transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out); }
+.rooms__stop:hover { background: var(--color-ink); border-color: var(--color-on-dark); }
+.rooms__stop:active { background: var(--color-ink-2); }
+.rooms__stop svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rooms__stop .i-go, .rooms__stop[aria-pressed="true"] .i-stop { display: none; }
+.rooms__stop[aria-pressed="true"] .i-go { display: block; }
 .hero__in { position: relative; z-index: var(--z-raised); align-self: center; padding-top: var(--header); padding-bottom: var(--space-xl); }
 
 /* services: names left, one photo right */
@@ -189,9 +199,14 @@ address p + p { margin-top: var(--space-md); }
 
 /* motion: the hero once, answers on opening. The tooth has its own script. */
 @media (prefers-reduced-motion: no-preference) {
+  /* four copies in a row: after one copy the picture is the same again, so the loop has no seam */
+  .js .rooms { overflow: clip; }
+  .js .rooms ul[aria-hidden], .js .rooms__ctrl { display: flex; }
+  .js .rooms__move { animation: rooms 40s linear infinite; }
+  .js .rooms:hover .rooms__move, .js .hero.is-stopped .rooms__move, .js .hero.is-away .rooms__move { animation-play-state: paused; }
   .doc__up { animation: stand 1300ms var(--ease-out) 150ms both; }
   .doc__shade { animation: appear 900ms var(--ease-out) 900ms both; }
-  .doc__name span { animation: sign 1500ms cubic-bezier(0.45, 0, 0.3, 1) 1150ms both; }
+  .doc__name { animation: sign 1500ms cubic-bezier(0.45, 0, 0.3, 1) 1150ms both; }
   .rooms li { animation: rise-far 800ms var(--ease-out) calc(700ms + var(--i) * 90ms) both; }
   .rise { animation: rise 360ms var(--ease-out) both; }
   .rise-2 { animation-delay: 80ms; }
@@ -229,6 +244,7 @@ address p + p { margin-top: var(--space-md); }
   .js.anim .faq__ico { opacity: 0; transform: translateY(48px) rotate(-12deg) scale(0.8); }
   .js.anim .faq.in .faq__ico { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out) 250ms, transform 900ms var(--ease-out) 250ms; }
 }
+@keyframes rooms { to { transform: translateX(-25%); } }
 @keyframes left { to { transform: translateX(-50%); } }
 @keyframes open { from { clip-path: circle(0% at 0% 70%); } to { clip-path: circle(140% at 0% 70%); } }
 @keyframes tilt { 0% { transform: rotate(-24deg) scale(0.8); } 100% { transform: none; } }
@@ -244,13 +260,8 @@ address p + p { margin-top: var(--space-md); }
   .lead { max-width: 26ch; }
 }
 @media (max-width: 60rem) {
-  /* rooms become a row to swipe */
-  .hero { --rooms: calc(240px * 9 / 16 + var(--space-xl)); min-height: clamp(640px, 100svh, 864px); }
-  .doc__name span { left: -2cqw; bottom: calc(var(--rooms) + var(--space-xs)); font-size: 18cqw; }
-  .rooms { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
-  .rooms::-webkit-scrollbar { display: none; }
-  .rooms ul { grid-template-columns: repeat(5, 240px); width: max-content; }
-  .rooms li { scroll-snap-align: start; }
+  .hero { --tile: 216px; min-height: clamp(640px, 100svh, 864px); }
+  .doc__name { bottom: calc(var(--rooms) + var(--space-md)); width: calc(var(--name-of) * 1.02); }
   .svcs h2 { grid-column: 1 / -1; max-width: none; }
   .svcs__photo { grid-row: 2; margin-left: var(--space-lg); align-self: start; margin-top: var(--space-xl); aspect-ratio: 4 / 5; }
   .svcs__list { align-self: start; }
@@ -285,7 +296,8 @@ address p + p { margin-top: var(--space-md); }
   .acts { margin-top: var(--space-lg); }
   .hero .btn--second, .form .btn { width: 100%; }
   .doc, .doc__name { --doc-h: min(500px, 134vw); top: calc(var(--header) - var(--space-xs)); bottom: auto; right: calc(50% - var(--doc-h) * 0.35); }
-  .doc__name span { left: 0; bottom: auto; top: 178px; font-size: 17cqw; }
+  .hero { --name-of: min(343px, 100vw - 2 * var(--gutter)); }
+  .doc__name { top: 242px; right: var(--gutter); left: var(--gutter); margin: 0 auto; bottom: auto; width: var(--name-of); }
   .hero::after { inset: 0; height: auto; background: linear-gradient(to bottom, transparent 180px, var(--color-ink) 372px); }
   .hero__in { align-self: start; padding-top: 312px; padding-bottom: var(--space-xl); }
   .svcs__photo { display: none; }

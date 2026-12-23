@@ -2,7 +2,6 @@
 @font-face { font-family: "Lora"; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "Name Script"; src: url("../fonts/name-script.woff2") format("woff2"); font-display: block; }
 
 :root {
   /* client colours */
@@ -27,7 +26,6 @@
   --color-gum: #E6ECF5; --color-dentin: #EEF3F9; --color-pulp: #9FB0CF;
 
   --font-display: "Lora", Georgia, serif;
-  --font-name: "Name Script", cursive; /* his name under the portrait, nowhere else */
   --font-body: "Inter", system-ui, sans-serif;
 
   /* only 4, 8, 16, 24, 32, 48, 64, 96, 128 */
