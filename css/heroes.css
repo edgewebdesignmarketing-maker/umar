@@ -1,13 +1,13 @@
 /* Hallmark · shape: explain first, treat second · genre: editorial · theme: custom · job: book · idea: "Dr. Alhujazy shows you the drawing before he treats the tooth, and so does the page" · vibe: "calm, exact, friendly, in no hurry"
- * paper: oklch(100% 0 0) · accent: oklch(72% 0.13 222) · display: Lora · body: Inter · hero: three test postures, photo dissolving into navy, headline over photo, photo as left half · nav: logo, four links, phone, one action · footer: open · imagery: the client's photograph · signature: the tooth from the logo, explained in four steps
- * axes: light/roman-serif/chromatic-cyan · posture: restrained · surface: absolute · copy: verbatim · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(100% 0 0) · accent: oklch(72% 0.13 222) · display: Fira Sans Extra Condensed · body: Inter · hero: three test postures, photo dissolving into navy, headline over photo, photo as left half · nav: logo, four links, phone, one action · footer: open · imagery: the client's photograph · signature: the tooth from the logo, explained in four steps
+ * axes: light/condensed-sans/chromatic-cyan · posture: restrained · surface: absolute · copy: verbatim · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, a smiling patient is every dentist's hero; the headline names the street instead of a promise */
 /* Hallmark · waive 7b · surface: absolute, #FFFFFF is the background the client fixed · the brand colours are final and white paper is one of them */
 /* Hallmark · waive 42 · nav: logo left, links, phone and action right · the client's brief sets this exact header and patients look for the phone there */
 @import url("./tokens.css");
 @import url("./base.css");
 
-h1 { font-size: var(--text-h1); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; }
+h1 { font-family: var(--font-display); font-size: var(--text-h1); line-height: 1; letter-spacing: 0.01em; font-weight: 900; text-transform: uppercase; }
 
 /* controls */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-md); font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out); }

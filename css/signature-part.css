@@ -1,7 +1,7 @@
 /* One tooth, four steps. Without script or with reduced motion: four still drawings side by side.
    With script (.is-live): one drawing that follows the scroll. The accent marks only what is being treated. */
 .sig { background: var(--color-paper-2); }
-.sig h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.015em; font-weight: 500; }
+.sig h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600; }
 .sig h3 { font-family: var(--font-body); font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
 .sig p { max-width: 36ch; }
 .defs { position: absolute; }

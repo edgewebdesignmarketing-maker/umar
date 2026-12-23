@@ -1,5 +1,4 @@
-@font-face { font-family: "Lora"; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
-@font-face { font-family: "Lora"; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Fira Sans Extra Condensed"; src: url("../fonts/fira-sans-extra-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212; }
 
@@ -25,7 +24,7 @@
   --color-sun: #F0A51A; --color-coral: #E84334; /* from the supplied icons: star and hero dots only */
   --color-gum: #E6ECF5; --color-dentin: #EEF3F9; --color-pulp: #9FB0CF;
 
-  --font-display: "Lora", Georgia, serif;
+  --font-display: "Fira Sans Extra Condensed", Impact, sans-serif; /* h1 only */
   --font-body: "Inter", system-ui, sans-serif;
 
   /* only 4, 8, 16, 24, 32, 48, 64, 96, 128 */
@@ -33,8 +32,8 @@
   --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px; --space-5xl: 128px;
 
   --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: 1.125rem;
-  --text-h1: clamp(2.5rem, 5.5vw, 5rem);
-  --text-h2: clamp(1.875rem, 3.5vw, 3.25rem);
+  --text-h1: clamp(3.25rem, 7.6vw, 7rem);
+  --text-h2: clamp(1.75rem, 3.1vw, 2.875rem);
 
   --container: 1408px; /* 1280px content plus two 64px gutters */
   --gutter: 64px; --gap-columns: 24px;
@@ -45,4 +44,4 @@
   --z-raised: 1; --z-header: 10; --z-bar: 20; --z-skip: 30;
 }
 @media (max-width: 60rem) { :root { --gutter: 32px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; --header: 72px; --header-solid: 64px; } }
+@media (max-width: 40rem) { :root { --text-h1: min(12.6vw, 4rem); --gutter: 16px; --gap-columns: 16px; --header: 72px; --header-solid: 64px; } }

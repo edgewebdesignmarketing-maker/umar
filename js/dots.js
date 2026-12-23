@@ -52,7 +52,7 @@
     const node = h1.firstChild, up = g.measureText('H').fontBoundingBoxAscent, range = document.createRange();
     for (const m of node.data.matchAll(/[^\s\u00a0]+/g)) {
       range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
-      const q = range.getBoundingClientRect(); g.fillText(m[0], q.left - top.left, q.top - top.top + up);
+      const q = range.getBoundingClientRect(); g.fillText(st.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0], q.left - top.left, q.top - top.top + up);
     }
     const px = g.getImageData(0, 0, c.width, c.height).data, pts = [];
     for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (px[(y * c.width + x) * 4 + 3] > 120) pts.push([x, y]);
@@ -91,7 +91,7 @@
   function go() { make(); h1.classList.add('is-drawing'); raf = requestAnimationFrame(frame); }
 
   const st = getComputedStyle(h1);
-  Promise.race([document.fonts.load(`${st.fontWeight} ${st.fontSize} Lora`), new Promise((r) => setTimeout(r, 1200))]).then(go).catch(done);
+  Promise.race([document.fonts.load(`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`), new Promise((r) => setTimeout(r, 1200))]).then(go).catch(done);
   let px = 0, py = 0;
   const steer = () => { aim = px + py; kick(); };
   if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', (e) => { px = (e.clientX / innerWidth - 0.5) * 1.4; steer(); });

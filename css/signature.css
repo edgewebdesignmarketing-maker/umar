@@ -1,9 +1,9 @@
 /* Hallmark · shape: explain first, treat second · genre: editorial · theme: custom · job: book · idea: "Dr. Alhujazy shows you the drawing before he treats the tooth, and so does the page" · vibe: "calm, exact, friendly, in no hurry"
- * paper: oklch(100% 0 0) · accent: oklch(72% 0.13 222) · display: Lora · body: Inter · hero: A, the photo dissolves into navy · nav: logo, four links, phone, one action · footer: open · imagery: a labelled diagram · signature: the tooth from the logo opens and is treated in four steps
- * axes: light/roman-serif/chromatic-cyan · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(100% 0 0) · accent: oklch(72% 0.13 222) · display: Fira Sans Extra Condensed · body: Inter · hero: A, the photo dissolves into navy · nav: logo, four links, phone, one action · footer: open · imagery: a labelled diagram · signature: the tooth from the logo opens and is treated in four steps
+ * axes: light/condensed-sans/chromatic-cyan · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the drawing carries everything; cut gum texture, shadows and a fifth step so only the treated part is in colour */
 /* Hallmark · waive 7b · surface: absolute, #FFFFFF is the background the client fixed · the enamel in the drawing is that same white */
-/* Hallmark · waive 1 · body face on h3 only, h2 stays Lora · the brief keeps Lora for h1 and h2 and sets every step title in Inter */
+/* Hallmark · waive 1 · body face on h3 only, and on h2 · the client asked for a simple font below the headline */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./signature-part.css");
